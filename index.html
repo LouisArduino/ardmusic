@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="Ardsapin.ico">
+    <title>Musiques de Noël</title>
+</head>
+<body>
+    <img src="Bannière .png" alt="Image d'introduction" id="bann">
+    <div class="som">
+        <div class="txtpad" id="txtsom">
+        <a href="#titrep"><span id="ttsomm"><u>Sommaire</u></span></a>
+        <ul>
+    <details>
+        <summary>Partie 1</summary>
+            <ul>
+                <li class="sommmaire"><a href="#intro">Intro</a></li>
+                <li class="sommmaire"><a href="#quelques def">Définitions</a></li>
+                <li class="sommmaire"><a href="#composants">Composants</a></li>
+                <li class="sommmaire"><a href="#fonctionnement">Fonctionnement</a></li>
+            </ul>
+    </details>
+    <details>
+            <summary>Partie 2</summary>
+            <ul class="sommmaire">
+                <li class="sommmaire"><a href="#exp_schs">Explications du schéma</a></li>
+                <li class="sommmaire"><a href="#sch_cpt">Schéma complet</a></li>
+            </ul>
+    </details>
+    <details>
+            <summary>Partie 3</summary>
+            <ul class="sommmaire">
+                <li class="sommmaire"><a href="#structure_base">Structure d'un programme de base</a>.</li>
+                <li class="sommmaire"><a href="#setup">Setup</a></li>
+                <li class="sommmaire"><a href="#racc">Raccourcis</a></li>
+                <li class="sommmaire"><a href="#loop">Loop</a></li>
+            </ul>
+        </ul>
+        <a href="visite.html" target="_blank"><summary><u>Visite du projet</u></summary></a>
+     </details>
+    </div></div>
+    <header>
+        
+        </header>
+        <div class="page">
+        <main class="contenu">
+            <div class="title">
+            <h1 class="premier" id="titrep">Projet Arduino Musiques de Noël</h1></div>
+            <div class="txtpad">
+        <section> 
+        <h2 id="Partie 1"><strong>I</strong></h2>
+            
+            <h3 id="intro">Introduction du projet</h3>
+        <article>
+            <p>
+            Bienvenue dans ce projet arduino pour les fêtes de fin d'années !<br>
+            Il introduit <strong>4 musiques de Noël</strong> : <strong>Jingle Bells, Petit papa Noël, Mon beau sapin, et Let It Snow</strong> ! On peut <strong>choisir 
+            les musiques</strong> avec un <strong>potentiomètre</strong> et leur numéro <strong>s'afffiche</strong> sur un <strong>afficheur 7 segments</strong>. 
+            Il y a également une <strong>led rgb</strong> qui claire au rythme de la musique !</p>
+        </article>
+        </section>
+        <section>
+            <h3 id="quelques def">Quelques définitions</h3>
+        <article id="def">
+            <ol>
+                <li><strong>Arduino :</strong> c'est une <strong>carte électronique</strong>, elle est dôtée d'un <strong>microcontrôleur</strong>, c'est ici que le <strong>
+                    programme est enregistré</strong> et aussi que tous les <strong>composants sont branchés</strong>. Les requêtes demandés aux composants passent par ici 
+                    également. Bref c'est le cerveau de l'oprération, sans lui il n'y a rien ! </li>
+
+                <li><strong>Pin :</strong> c'est ici que se trouve la limite entre l'électronique et ce qu'il se passe. Ce sont des broches sur l'<strong>Arduino</strong> qui 
+                    permettent de relier<strong> les composants</strong> à la carte électronique.</li>
+
+                <li><strong>Entrée :</strong> les composants en entrée signifient qu'ils envoie des information à l'Arduino. Par exemple un <strong>bouton</strong> dit à l'
+                    Arduino s'il est <strong>appuié</strong> ou pas.</li>
+
+                <li><strong>Sortie :</strong> les composants en sortie sont l'inverse de l'entrée, ils ont besoin d'information ou d'énergie. Par exemple une led a besoin 
+                    d'énergie, elle n'envoie pas d'<strong>informations</strong> à l'arduino.</li>
+
+                <li><strong>Digit :</strong> Un <strong>digit</strong> comporte les <strong>7 segments</strong> qui <strong>affichent un chiffre</strong>. Ici, on en a <strong>4
+                </strong>, mais nous n'en utilisons qu'<strong>un seul</strong>.
+                
+                <li><strong>Digital :</strong> Un <strong>pin Digital</strong> c'est un pin (dans notre cas sur l'Arduino) qui peut <strong>lire 2 valeur</strong> : <strong>0 
+                ou 1</strong>, on l'uilise pour les <strong>composants en entrée </strong> qui n'ont que <strong>2 états</strong> (un bouton par exemple). On l'utilise également 
+                pour les composants simples en sortie.</li>
+                
+                <li><strong>Analogique :</strong> Un <strong>pin analogique</strong> c'est un pin (dans notre cas sur l'Arduino) qui peut lire des valeurs entre <strong>0 et 5V
+                </strong>, ensuite, il <strong>transforme</strong> cette valeur en un <strong>nombre</strong> qui va de <strong>0 à 1023</strong>. C'est utile pour les <strong>
+                composants en entrée</strong> qui <strong>varie plus qu'avec 2 états</strong> (un potentiomètre dans notre cas) et pour les composants en sortie qui on besoin
+                de <strong>valeurs</strong> ou d'<strong>informations</strong> (<u>par exemple</u> un petit moteur ou un écran).</li>
+                
+                <li><strong>GND :</strong> <strong>GND</strong> signifie <strong>ground</strong>, <strong>terre en français</strong>, c'est ici que <strong>revient toute 
+                l'énergie</strong> car tous les circuits électriques doivent <strong>former une boucle. donc on les relient à l'Arduino par ici.</li>
+            </ol>
+        </article>
+        </section>
+        <section>
+            <h3 id="composants">Composants utilisés</h3>
+            <article><p>
+            <h4>Composants d'<strong>entrée</strong></h4>
+                <ul>
+                <li><strong>potentiomètre :</strong> c'est un <strong>bouton qui tourne</strong>, c'est avec lui que l'on <strong>sélectionne l'une des 4 musiques</strong>.</li>
+                <li><strong>Bouton :</strong> c'est un <strong>bouton simple</strong>, grâce a lui, on <strong>lance la musique</strong> que l'on a sélectionnée.</li>
+                </ul>
+            <h4>Composants de <strong>sortie</strong></h4>
+            <ul>
+                <li><strong>Led RGB :</strong> cette led est ici a but <strong>décorative</strong>, elle permet de <strong>mettre de la couleur</strong> aux musiques</li>
+                <li><strong>Buzzer passif :</strong> Cet la <strong>pièce maîtresse</strong> du projet. C'est grêce à ça qu'il y a de la musique, il <strong>emmet des "fréquences"</strong> différentes pour 
+                former des notes</li>
+                <li><strong>L'afficheur 7 segments:</strong>Il sert à <strong>afficher le numéro de la musique</strong>, il a 4 <strong>digit</strong> et 7 <strong>segments</strong>, dans ces segments, 
+                il y a une led (ici rouge). Nous n'utilisons qu'<strong>un seul</strong> des 4 digit (c'est les N°4)</li>
+            </ul>
+            <h4>Carte électronique :</h4>
+            <ul>
+                <li>Arduino UNO R4 minima</li>
+            </ul></p>
+            </article>
+        </section>
+        <section>
+            <h3>Fonctionnement du projet :</h3>
+            <br>
+            <h4>Fonctionnement des composants indépendants :</h4>
+            <article><p>
+                <strong>Potentiomètre :</strong></strong> Il a <strong>3 broches</strong>. On fait passer du <strong>courant</strong> par les <strong>2 broches des extrémités</strong>
+                et la <strong>broche du centre</strong> agit comme un filtre. Prenons un exemple : On fait passer <strong>5V</strong>et on règle le potentiomètre sur moitié 
+                grâce au bouton tournant physique -> résultat la broche du centre sort 2,5V ! On branche le potentiomètre sur un <strong>pin analogique</strong>. Celui-ci reçoit
+                une <strong>tension</strong> (0-5V) et il la <strong>convertis</strong> en une valeure entre <strong>0 et 1023</strong>.
+                <br>
+                <br>
+                <strong>Bouton :</strong> Ce bouton a <strong>2 pins</strong>, on <strong>envoie du courant</strong> (5V) dans un pin, si on <strong>appuie</strong>, les <strong>5V</strong> 
+                passent 
+                dans l'autre pin, si l'on appuie pas l'autre pin ne reçoit pas de courant. C'est un <strong>intérupteur</strong>
+                <br>
+                <br>
+                <strong>Buzzer :</strong> On envoie des <strong>fréquences</strong> au buzzer qui font <strong>bouger</strong> une <strong>plaque métalique</strong> et ça forme un 
+                <strong>son</strong>
+                <br>
+                <br>
+                <strong>Led rgb :</strong> La led que l'on utilise a 4 broches, une pour le <strong>rouge</strong>, un autre pour le <strong>vert</strong>, une pour le <strong>
+                bleu</strong> et la dernière pour le GND,. Dans notre led il y a <strong>3 mini leds</strong>, pour les <strong>3 couleurs</strong> mais leur <strong>GND sont 
+                regropupés</strong> ensembles, en une seule broche.
+                <br>
+                <br>
+                <strong>Afficheur 7 segments :</strong> Notre afficheur 7 segments comprte 12 broches : <img src="afficheur-7seg.png" class="imgS">Un afficheur</strong> comporte <strong>4 digit</strong>
+                 de <strong>7 segments chacuns</strong>
+                (A,B,C,D,E,F et G). 7 de ces broches <strong>correspondent</strong> par conséquent à ces <strong>7 segments</strong>. 
+                Il reste 5 broches, il y en a une qui correspond au <strong>point</strong>(celui entre les chiffres -> img ci-dessus). Et les 4 autres broches sont pour 
+                contrôler sur quel <strong>digit</strong> on allume quel segments. Exemple sur le digit N°1 j'allume A, B et D, et sur le N°2 j'allume A, B, C, D et E. Cet 
+                exemple fonctione aussi si on a un afficheur de 6 digit sauf qu'a la place d'avoir 12 broches (7 + le point + les 4 digit) on a 14 segments (on ajoute 2 digit).<br></p>
+                <img src="afficheur_6digit.png" alt="Image d'un afficheur 7 segments 4 digit" class="imgS">
+            </article>
+            <br>
+            <br>
+            <h3 id="fonctionnement">Fonctionnemnt du projet :</h3>
+            <article><p>
+                Si on tourne le potentiomètre entre <strong>10 et 30 % environ</strong>, le <strong>pin analogique</strong> correspondant reçoit environ <strong>entre 0.5V et 1.5V</strong>.
+                Grâce au code, l'<strong>Arduino</strong> sais qu'entre ces valeurs, il faut <strong>afficher le chiffre 1</strong> sur l'afficheur, et que par le même temps si la 
+                <strong>valeur du pin correspondant au bouton</strong> est à <strong>1023</strong> soit "bouton appuié", il lance le <strong>mini programme "Jingle Bells"</strong> qui : 
+            <strong>1.</strong> envoie différentes <strong>fréquences</strong> au <strong>buzzer</strong> 
+            de façon à crée les bonnes <strong>notes</strong> et <strong>2.</strong> <strong>allume</strong> les différentes couleurs de la led rgb. Il fait cela pour les 4 musiques.</p>
+            </article>
+            <br><br>
+        </section>
+        <section>
+            <h2 id="partie 2"><strong>II - schémas</strong></h2><br>
+            <h3 id="exp_schs">Explication du schéma</h3>
+            <h3 class="exp_schs">Schéma du buzzer</h3>
+            <div class="contener">
+                <div class="in" id="sch"><img src="buzzer.png" alt="Schéma électrique du branchement du buzzer" class="img"></div>
+                <div class="in" id="txt"><p>Ci-contre, le <strong>schéma du buzzer</strong>. On voit qu'il est branché simplement au <strong>pin digital N°13</strong>, 
+                tous les <strong>GND</strong> sont <strong>reliés ensembles</strong> dans ce projet</p></div>
+            </div>
+            <h3>Schéma du potentiomètre et du bouton</h3>
+            <div class="contener">
+                <div class="in"><img src="potar+bouton.png" alt="Schéma du potentiomètre et du bouton" class="img"></div>
+                <div class="in"><p>Voici le <strong>schéma du potentiomètre et du bouton</strong>, les 2 sont reliés à des <strong>pins analogiques</strong> pour les raisons citées 
+                plus tôt. Le potentiomètre est relié à au 5V par un pin de l'extrémité (1) et au <strong>GND</strong> par l'autre extrémité (3), la broche du milieu(2) est reliée au pin A0. Le 
+                bouton est juste relié au <strong>5V</strong> et au pin A1.</p></div>
+            </div>
+            <h3>Schéma de la led RGB</h3>
+            <div class="contener">
+                <div class="in"><img src="ledrgb.png.png" alt="Schéma de la led rgb" class="img"></div>
+                <div class="in"><p>Ici, le schéma de la <strong>led rgb</strong>. On voit que le <strong><r>rouge</r></strong> est relié au <strong>pin <r>D10</r></strong> de l'
+                <strong>Arduino</strong>, le <strong><g>vert</g></strong> au <strong>pin <g>D11</g></strong> et le <strong><b>bleu</b></strong> au <strong><b>D12</b></strong>, le <strong>GND</strong> 
+                est relié aux autres.</p></div>
+            </div>
+            <div class="contener">
+                <div class="in"><img src="afficheur.png.png" alt="Schéma de l'afficheur" class="img"></div>
+                <div class="in"><p>Ci-contre, le schéma de l'<strong>afficheur 7 segments</strong>. Les <strong>broches A,B,C,D,E,F et G</strong> sont <strong>connectées 
+                respectivement</strong> de <strong>D2 à D9</strong>.</p></div>
+            </div>
+            <div class="contener" id="sch_cpt">
+                <div class="in"><img src="schéma_entier.png" alt="Schéma complet" class="img"></div>
+                <div class="in"><a href="schéma_entier.png" download="Schéma_branchment_complet" target="_blank"><p><u>Télécharger le schéma complet</u></p></a></div>
+            </div>
+        </section>
+        <section>
+            <h2>III - code</h2>
+            <h3 id="structure_base">Structure d'un programme de base</h3>
+            <div class="contener">
+                <div class="in"><img src="structure_base.png" alt="Structure d'un programme de base cpp" class="imgS"></div>
+                <div class="in"><p>Il y a le « setup » pour annoncer les composants et s’ils sont en entrée(1) ou en sortie(2) <br> <br>
+                    Et le loop. C’est là que toutes les choses se passent en boucle  C’est ici que l’on dit aux composants ce qu’il faut faire.</p></div>
+            </div>
+            <h3 id="setup">Setup</h3>
+            <div class="contener">
+                <div class="in"><img src="Setup.png" alt="Voici le setup de mon code cpp"></div>
+                <div class="in"><p>Ce que j’ai mis dans le <strong>setup</strong> : On voit que <strong>"pinMode"</strong> est <strong>beaucoup utilisé</strong> ici, c’est parce 
+                    qu’il sert à <strong>dire</strong> au <strong>début du programme</strong> si le <strong>composant est en entrée(1) ou en sortie(1)</strong> <u>"OUTPUT"</u> 
+                    c’est en <u>sortie</u> et <u>"INPUT"</u> en <u>entrée</u>. On voit également <strong>"Serial.begin"</strong>, il sert à dire que l'on commence le 
+                    <strong>Moniteur série</strong>, il affiche des informations comme les états des <strong>pin</strong>. Prenons un exemple, je veux <strong>voir le chiffre (0-1023)</strong> 
+                    de mon potentiomètre, je me rend dans le moniteur série et je le vois. ci-dessous, le chiffre du du bas est celui du potentiomètre et celui juste au dessus est 
+                    celui du bouton. <strong>Cliquez</strong> sur l'image pour mieux voir.</p></div>
+                </div>
+                <div id="moniteur"><a href="moniteur-serie.png" target="_blank"><img src="moniteur-serie.png" alt="Image du moniteur série Arduino" class="img"></a></div>
+            <h3 id="racc">Les raccorucis que j'ai rajouté</h3>
+                <h4>Notes</h4>
+                <div class="contener">
+                    <div class="in"><img src="defnotes.png" alt="Définition des notes cpp" class="imgS"></div>
+                    <div class="in"><p>Ici <strong>j’associe</strong> une <strong>note</strong> à une <strong>"fréquence"</strong> (les champs magnétiques), en réalité on appelle 
+                        ça des <strong>"tone"</strong>, c’est la <strong>fonction en c++</strong> qui marche avec le <strong>buzzer(c)</strong>. 
+                        Les <strong>"DOd"</strong> c'est <strong>do #</strong> et <strong>"reb"</strong> c'est <strong>re bemol</strong>.</p></div>
+                </div>
+                <br>
+                <h4>Void</h4>
+                <div class="contener">
+                    <div class="in"><img src="void.png" alt="Voici un void en cpp" class="imgS"></div>
+                    <div class="in"><p>On peut rajouter des <strong>"void"</strong>, grâce au <strong>titre du void</strong>, (clearAll), on a juste besoin d'<strong>écrire le 
+                    titre</strong> plus tard dans le code et il se <strong>réfère</strong> à ce qu'il y a <strong>dans ce void</strong>.</p></div>
+                </div>
+                <h4>Musiques</h4>
+                <p>Pour mettre les musiques ça marche exactement comme les void (bas oui logique ça utilise les void).</p>
+            <div class="contener">
+                <div class="contenerh">
+                    <div class="in">Au lieu d'écrire ça</div>
+                    <div class="in"><img src="musiques.png" alt="Void en cpp"></div>
+                </div>
+                <div class="contenerh">
+                    <div class="in"><p>On écrit juste ça</p></div>
+                    <div class="in"><img src="musiques suite.png" alt="Void en cpp"></div>
+                    <div class="in"><p>Quand le programe void ça, il va se référer au void au début du programme.</p></div>
+                </div>
+            </div>
+            <h3 id="loop">Loop</h3>
+            <div class="contener">
+                <div class="in"><img src="Loop.png.png" alt="Le loop de mon code cpp" class="img"></div>
+                <div class="in"><p>Le début est pour le <strong>moniteur série</strong><br>
+Au tout début on commence par dire que <strong>"button"</strong> c'est le <strong>pin A0</strong>, pour voir mieux <strong>qui est qui</strong>, et pareil pour <strong>"potar"
+</strong>. Ensuite on dit d'<strong>écrire la valeur "button"</strong> et de <strong>"potar"</strong> dans le <strong>moniteur série</strong> (l'écran qui affiche les information
+s). Ensuite on lui dit d'<strong>attendre 100ms</strong> pour ne pas <strong>saturer d'informations</strong>.
+On entre une <strong>condition</strong> : si la <strong>valeur de potar</strong> (le pin A0 c'est ça le "int potar = analogRead(A0)") est <strong>supérieur à 100</strong> et que 
+la <strong>valeur de potar</strong> est <strong>inférieur à 300</strong> (et le bouton mais on s'en occupera après...) ~> ça c'était la <strong>traduction litérale</strong> en 
+gros ça veut dire que <strong>si potar</strong> est <strong>entre 100 et 300</strong> et que le <strong>bouton est appuié</strong> on <strong>lance JingleBells</strong> 
+(rappelez-vous c'est quand on a défini au début avec "void JingleBells(){...}"). <strong>Button</strong> est sur un <strong>pin analogique</strong> donc si la <strong>valeur est 
+de 1023</strong> c'est que le <strong>bouton est appuié</strong> (car 1023 = 5V, donc il laisse passer 5V).
+<br><br>
+
+Il y a aussi autre chose c'est que <strong>quand potar est entre 100 et 300 "afficherChiffre(1);"</strong> (c'est aussi ce que l'on a défini "void afficherChiffre(i);"), dans ce 
+cas, on utilise une <strong>condition</strong>, vous pouvez aller voir dans le <a href="!!!"><strong>code source !!!!</strong></a>, ça fonctionne avec des <strong>conditions
+</strong>; si (i) = 1 on affiche... c'est pour ça que l'on met 1 dans les parenthèses, c'est pour <strong>informer que i = 1</strong>.
+
+Et voilà tout est expliqué pour le loop ! dav</p></div>
+            </div>
+        </section></div>
+        <section>
+            <div class="marg"><p><a href="Ard._4_music_potar.ino" target="_blank" download><u>Télécharger le code source</u></a></p></div>
+        </section>
+    </main>
+</div>
+</body>
+</html>

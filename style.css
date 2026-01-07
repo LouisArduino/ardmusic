@@ -1,0 +1,201 @@
+/*Police*/
+@import url('https://fonts.googleapis.com/css2?family=BBH+Bartle&family=Rubik+Gemstones&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Knewave&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400..700&display=swap');
+
+/*Mise en page globale*/
+body{
+    margin: 0;
+    padding: 0;
+    background-color: lightgray;
+}
+
+.page{
+    max-width: 900px;
+    margin: auto;
+    border-left: 1px solid #bdbdbd;
+    border-right: 1px solid #bdbdbd;
+}
+
+summary {
+    list-style: none;
+}
+
+summary::-webkit-details-marker {
+    display: none;
+}
+summary:hover {
+    color: #008100;
+}
+
+.title{
+    text-align: center;
+}
+
+.som{
+    border: solid, rgb(163, 60, 0), 3px;
+    min-width: 200px;
+    width: fit-content;
+    border-radius: 15px;
+    color: rgb(138, 117, 0);
+    margin-left: 5px;
+    margin-top: 3px;
+    position: sticky;
+    z-index: 1000;
+    top: 5px;
+}
+
+#txtsom{
+    margin-right: 50px;
+}
+#ttsomm:hover {
+    color: #008100;
+}
+.sommmaire {
+    color: rgb(138, 117, 0);
+}
+
+#bann{
+    width: 1905px;
+    height: 400px;
+}
+
+.marg{
+    margin-left: 10px;
+}
+
+.txtpad{padding-left: 10px;}
+.txtpad{padding: 10px;}
+/*contener*/
+.contener{
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+}
+
+.contenerh{
+    display: flex;
+    gap: 20px;
+    flex-direction: column;
+}
+
+.in{
+    width: auto;
+    height: auto;
+}
+/*Images*/
+.img{
+    max-width: 600px;
+    height: auto;
+    display: block;
+    border-radius: 10px;
+    margin: 5px;
+}
+
+.imgS{
+    max-width: 200px;
+    height: auto;
+    display: block;
+    border-radius: 5px;
+}
+
+#mon_img{
+    max-width: 500px;
+}
+
+#moniteur{
+    display: flex;
+    justify-content: right;
+}
+
+/*Couleurs*/
+r{color: red;}
+g{color: green;}
+b{color: blue;}
+
+p{
+    font-weight: normal;
+}
+
+ul{
+    font-weight: normal;
+}
+/*texte*/
+
+.premier{
+  font-family: "Rubik Gemstones", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+  color: rgb(160, 0, 0);
+}
+
+h2{
+    font-family: "Rubik Gemstones";
+    font-weight: 300;
+    font-size: x-large;
+    color: blue;
+}
+
+h3{
+    font-family: "Rubik Gemstones";
+    font-weight: 100;
+    font-size: larger;
+    color: blue;
+}
+
+h4{
+    font-family: "Knewave";
+    font-weight: 100;
+    font-size: medium;
+    color: green;
+}
+p{
+    color: rgb(100, 0, 0);
+}
+
+a{
+    text-decoration: none;
+    color: inherit;
+}
+.bouton {background-image: linear-gradient(to right, #757F9A 0%, #D7DDE8  51%, #757F9A  100%)}
+         .bouton {
+            margin: 10px;
+            padding: 15px 45px;
+            text-align: center;
+            text-transform: uppercase;
+            transition: 0.5s;
+            background-size: 200% auto;
+            color: rgb(235, 48, 48);            
+            box-shadow: 0 0 20px #eee;
+            border-radius: 10px;
+            display: block;
+          }
+
+          .bouton:hover {
+            background-position: right center; /* change the direction of the change here */
+            color: #008100;
+            text-decoration: none;
+}
+
+.flexi{
+    align-items: center;
+    text-align: center;
+    display: flex;
+    justify-content: center;
+}
+
+#visite{
+    margin-left: 10px;
+}
+
+#txt_vi{
+    border: red, 2px, solid;
+    border-radius: 10px;
+}
+
+#txt_margin{
+    margin: 10px;
+}
+li{
+    color: rgb(100, 0, 0);
+}
